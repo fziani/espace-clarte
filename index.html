@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace Clarté — Organisation douce</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="app-title">Espace Clarté</h1>
+      <div class="controls" role="group" aria-label="Réglages d'affichage">
+        <button id="toggle-contrast" type="button" class="btn btn-secondary" aria-pressed="false">
+          Contraste doux+
+        </button>
+        <button id="toggle-focus" type="button" class="btn btn-secondary" aria-pressed="false">
+          Mode focus
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel current-step-panel" aria-labelledby="current-step-heading">
+      <div class="panel-header">
+        <span class="label">Étape en cours</span>
+        <span id="step-counter" class="counter">0 / 0</span>
+      </div>
+      <h2 id="current-step-heading" class="current-task">Aucune étape active</h2>
+      <p id="current-note" class="current-note"></p>
+      <div class="actions">
+        <button id="complete-step-btn" type="button" class="btn btn-primary" disabled>
+          Marquer comme terminé
+        </button>
+        <button id="skip-step-btn" type="button" class="btn btn-ghost" disabled>
+          Passer pour l'instant
+        </button>
+      </div>
+    </section>
+
+    <section class="panel add-panel" aria-labelledby="add-heading">
+      <div class="panel-header">
+        <h2 id="add-heading" class="section-title">Ajouter une étape simple</h2>
+      </div>
+
+      <div class="field routine-picker">
+        <span class="label">Modèles de routine (ajout en un clic)</span>
+        <div class="actions" role="group" aria-label="Modèles de routine">
+          <button type="button" class="btn btn-secondary btn-small" data-routine="teeth">+ Se laver les dents</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="dress">+ S'habiller</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="homework">+ Faire ses devoirs</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="shower">+ Prendre sa douche</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="pajamas">+ Se mettre en pyjama</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="table">+ Mettre la table</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="schoolbag">+ Préparer son sac d'école</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="leave_home">+ Sas avant de sortir</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="return_home">+ Sas retour à la maison</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="calm_down">+ Retour au calme sensoriel</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="desk_reset">+ Remise à zéro du bureau</button>
+          <button type="button" class="btn btn-secondary btn-small" data-routine="wind_down">+ Coupure &amp; coucher</button>
+        </div>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <div class="field">
+          <label for="task-title">Action concrète</label>
+          <input
+            id="task-title"
+            name="title"
+            type="text"
+            placeholder="Ex. : Préparer un verre d'eau"
+            required
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="task-note">Précision facultative (contexte, durée, matériel)</label>
+          <input
+            id="task-note"
+            name="note"
+            type="text"
+            placeholder="Ex. : 2 minutes, sans écran"
+            autocomplete="off"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+      </form>
+    </section>
+
+    <section class="panel queue-panel" aria-labelledby="queue-heading">
+      <div class="panel-header">
+        <h2 id="queue-heading" class="section-title">Liste suivante</h2>
+        <button id="clear-done-btn" type="button" class="btn btn-ghost">
+          Effacer les terminées
+        </button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
